@@ -1,46 +1,56 @@
 <img alt="better-plan-for-testing: a robot finger tapping a phone screen" src=".github/brand/banner.jpg">
 
-Tests a working app the way a real person would use it, including wrong input, keyboard use, accessibility and phone sizes. You get a list of what passed and what failed, with proof and steps to repeat each problem. It reports bugs and does not fix them.
+Approve one list of checks, then walk away. This skill tests your app the way a real person would, fixes what fails, and resumes after a usage limit, crash or reboot.
 
-## Example
+It covers full tasks, every menu and link, bad input, keyboard and tab order, light and dark modes, motion, readability, and phone and desktop sizes.
 
-The names and numbers here are made up.
+## How it runs
 
-**You:** `/better-plan-for-testing the new favorites feature`
+<img width="640" alt="Write the checks, you approve once, test everything, fix what fails, retest everything" src=".github/brand/how-it-runs.svg">
 
-> I’ll act as a member with 3 made-up tools, on a phone and a desktop, using Playwright, which is already installed. The plan has 7 checks. **Okay to run?**
+Once you approve the checks, they are locked. The agent can add checks, but not drop, reword or loosen one. A fingerprint shows if the list was changed.
 
-**You:** go
+## When a check fails
 
-> **4 of 7 passed.** Favorites work with a mouse but not with a keyboard.
->
-> | Task | Result | What happened |
-> |---|---|---|
-> | Save a tool with the keyboard | **Fail** | Tab skips the heart. Open Tools and press Tab 6 times to see it. |
-> | Save while offline | **Fail** | The heart turns red, but nothing is saved and no message appears. |
-> | Open Favorites on a phone | **Fail** | The menu covers the link. I got there by typing the address, so this counts as a failure. |
-> | Save and remove with a mouse | **Pass** | Still correct after a reload |
-> | Tap the heart quickly 5 times | **Pass** | Ends in the right state |
-> | View an empty list | **Pass** | Shows a clear message |
-> | See another member’s favorites | **Pass** | Blocked, as it should be |
->
-> **Not tested:** screen readers and tablets. I repeated each failure once and removed the test members.
+<img width="640" alt="For each failure: fix it, then ask if the check passes. If yes, mark it fixed. If it still fails after three tries, log it. Then loop back for the next failure. When none are left, you get an app that has been fully retested, plus a report." src=".github/brand/when-a-check-fails.svg">
+
+The report counts what passed, was fixed, still fails or was not tested, with proof.
 
 ## Install
 
-Copy `SKILL.md` into a folder named after the skill, inside your AI tool's skills folder. For Claude Code:
+For Claude Code:
 
 ```bash
-mkdir -p ~/.claude/skills/better-plan-for-testing
-cp SKILL.md ~/.claude/skills/better-plan-for-testing/SKILL.md
+git clone https://github.com/JR91387/claude-skill-better-plan-for-testing ~/.claude/skills/better-plan-for-testing
 ```
 
-Start a new session to pick it up.
-
-## Use
-
-Type `/better-plan-for-testing`, or ask for what it does in plain words.
+Start a new session, then type `/better-plan-for-testing` and what you want tested.
 
 ## License
 
 [MIT](LICENSE)
+
+## Proudly produced in Tulsa, Oklahoma
+
+Tulsa sits at the forefront of frontier technologies in AI, drone development, aerospace, energy and manufacturing. This unique blend of industry expertise is a breeding ground for innovation. Venture capital and startup incubator programs run throughout the city, uplifting residents and their ideas into a thriving global market.
+
+This skill file and repo is an open-source tool for LLM coding agents. It is produced by Jerry Reinitz (https://jerryreinitz.com), systems architect, software engineer and founder of Reinitz Industries.
+
+### Other useful projects
+
+**More skills by Jerry Reinitz**
+
+- [better-plan-for-coding](https://github.com/JR91387/claude-skill-better-plan-for-coding): plan and build an app unattended.
+- [git-push](https://github.com/JR91387/claude-skill-git-push): clean commits, passing checks, then push.
+- [session-close](https://github.com/JR91387/claude-skill-session-close): clean up after an AI session.
+
+**From Sam Carlton, also in Tulsa**
+
+- [Sam’s Memories](https://github.com/ThatGuySam/sams-memories): shared memory across AI agents.
+- [Phone Size](https://github.com/ThatGuySam/skills/blob/main/apps/docs/src/content/docs/phone-size/introduction.md): dense content, cut to one phone screen.
+- [Tulsa Events GPT](https://github.com/ThatGuySam/a-tulsa-events-gpt): local events, curated by AI.
+
+**Also worth a look**
+
+- [Jekt](https://github.com/globalmentor/jekt-skills) by GlobalMentor: project tickets and plans, kept in the repo.
+- [Ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert: think like a lazy senior dev.
